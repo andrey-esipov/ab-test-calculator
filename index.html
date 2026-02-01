@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AB Test Calculator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="light">
+  <header class="topbar">
+    <div class="brand">📊 AB Test Calculator</div>
+    <div class="actions">
+      <button id="themeToggle" class="btn ghost">Toggle theme</button>
+      <button id="copySummary" class="btn">Copy summary</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel inputs">
+      <h2>A/B Test Calculator</h2>
+      <div class="mode-toggle">
+        <label class="switch">
+          <input type="checkbox" id="bayesianToggle" />
+          <span class="slider"></span>
+        </label>
+        <span>Bayesian mode</span>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Control visitors</label>
+          <input type="number" id="controlVisitors" value="10000" min="1" />
+        </div>
+        <div class="field">
+          <label>Control conversions</label>
+          <input type="number" id="controlConversions" value="820" min="0" />
+        </div>
+        <div class="field">
+          <label>Variant visitors</label>
+          <input type="number" id="variantVisitors" value="10000" min="1" />
+        </div>
+        <div class="field">
+          <label>Variant conversions</label>
+          <input type="number" id="variantConversions" value="900" min="0" />
+        </div>
+      </div>
+
+      <div class="results" id="abResults"></div>
+
+      <h2>Sample Size Calculator</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Baseline conversion (%)</label>
+          <input type="number" id="baseline" value="8" min="0" max="100" step="0.1" />
+        </div>
+        <div class="field">
+          <label>Min detectable effect (%)</label>
+          <input type="number" id="mde" value="10" min="0" max="100" step="0.1" />
+        </div>
+        <div class="field">
+          <label>Significance level (α)</label>
+          <input type="number" id="alpha" value="0.05" min="0.001" max="0.2" step="0.001" />
+        </div>
+        <div class="field">
+          <label>Power (1-β)</label>
+          <input type="number" id="power" value="0.8" min="0.5" max="0.99" step="0.01" />
+        </div>
+      </div>
+      <div class="results" id="sampleResults"></div>
+
+      <h3>Presets</h3>
+      <div class="preset-row">
+        <button class="btn ghost preset" data-preset="low">Low baseline, small effect</button>
+        <button class="btn ghost preset" data-preset="med">Medium baseline, medium effect</button>
+        <button class="btn ghost preset" data-preset="high">High baseline, large effect</button>
+      </div>
+
+      <div class="tooltips">
+        <p><strong>Tips:</strong> Hover over metric labels to learn more.</p>
+      </div>
+    </section>
+
+    <section class="panel visuals">
+      <div class="chart" id="distChart">
+        <h3>Distribution overlap <span class="info" data-tip="Normal approximation of conversion rates.">ⓘ</span></h3>
+        <svg></svg>
+      </div>
+      <div class="chart" id="ciChart">
+        <h3>Confidence interval <span class="info" data-tip="Difference in conversion rate with 95% CI.">ⓘ</span></h3>
+        <svg></svg>
+      </div>
+      <div class="chart" id="powerChart">
+        <h3>Power curve <span class="info" data-tip="Power vs sample size for current settings.">ⓘ</span></h3>
+        <div class="slider-wrap">
+          <input type="range" id="powerSlider" min="1000" max="50000" step="500" value="10000" />
+          <span id="powerSliderLabel">10,000</span>
+        </div>
+        <svg></svg>
+      </div>
+      <div class="chart" id="bayesChart">
+        <h3>Bayesian probability <span class="info" data-tip="Posterior Beta distributions for control and variant.">ⓘ</span></h3>
+        <svg></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with D3.js • Frequentist + Bayesian insights • GitHub Pages ready
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/bayesian.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
