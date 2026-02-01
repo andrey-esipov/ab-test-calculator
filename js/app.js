@@ -135,4 +135,5 @@ function bindEvents() {
 
 initTooltips();
 bindEvents();
+document.getElementById('bayesChart').style.display = state.bayesian ? 'block' : 'none';
 update();
